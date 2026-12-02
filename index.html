@@ -1,26 +1,159 @@
----
-workflow: cv-tailoring-job-screening
-risk_tier: minimal (personal, non-professional use by an individual; no decisions are made about other people)
-owner: you (personal use)
-last_audit: 2026-12-02
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU AI Act audit: CV tailoring and job description screening</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f8f6;
+    --surface: #ffffff;
+    --ink: #1d2a2e;
+    --muted: #55656a;
+    --line: #d5dcd9;
+    --pass-bg: #dff1e4;
+    --pass-ink: #14532d;
+    --fail-bg: #fbe0dc;
+    --fail-ink: #8a1c10;
+    --accent: #2f5d62;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141b1d;
+      --surface: #1c2629;
+      --ink: #e6ecea;
+      --muted: #9fb0b3;
+      --line: #2f3d40;
+      --pass-bg: #1d3a27;
+      --pass-ink: #a8e3b9;
+      --fail-bg: #4a211c;
+      --fail-ink: #ffb9ae;
+      --accent: #8cc3c9;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    line-height: 1.65;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.25rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 0.75rem; color: var(--accent); }
+  p { margin: 0 0 1rem; max-width: 68ch; }
 
-# CV tailoring and job description screening
+  dl.meta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.25rem;
+    margin: 0 0 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+  }
+  dl.meta dt { color: var(--muted); }
+  dl.meta dd { margin: 0; }
 
-## Risk classification
-Minimal risk. You use a general-purpose AI tool to read public job descriptions and reframe your own CV around skills you actually have. The output affects only your own application, and the AI does not rank, score, or filter other people. The Act's high-risk employment category targets AI used by employers and recruiters to select candidates, not candidates preparing their own materials, so a fundamental rights impact assessment is not expected here. The Act's scope also excludes purely personal, non-professional use by individuals. The weak spots are good practice rather than legal duties: readers are not told AI helped, and there is no record of what was changed.
+  .checks { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .checks li {
+    display: grid;
+    grid-template-columns: 8.5rem 4.5rem 1fr;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--line);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+  }
+  .checks li:first-child { border-top: 0; }
+  .checks .name { font-weight: 600; }
+  .status {
+    justify-self: start;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .pass { background: var(--pass-bg); color: var(--pass-ink); }
+  .fail { background: var(--fail-bg); color: var(--fail-ink); }
+  .checks li.is-fail { border-left: 4px solid var(--fail-ink); padding-left: calc(1.25rem - 4px); }
 
-## Five-point hygiene check
-bias:         PASS  - No people are ranked or screened; the only inputs are your own CV and public postings, and you review all output.
-privacy:      PASS  - Only your own data and public job descriptions go in; no third-party personal or confidential data is involved.
-consent:      PASS  - You are the only data subject and you chose to share your own CV with the tool.
-attribution:  PASS  - Every claim traces back to your real CV and you manually verify the output before sending.
-transparency: FAIL  - Hiring managers are not told AI helped draft the CV, and some employers or application portals ask about AI use.
+  ol.fixes { padding-left: 1.4rem; margin: 0; }
+  ol.fixes li { margin-bottom: 0.75rem; max-width: 68ch; }
 
-## Remediation (do these in order)
-1. Before each application, check the employer's or portal's stated policy on AI-assisted applications; where it asks or prohibits, disclose or adjust, and be ready to say plainly in an interview how you used AI.
-2. Keep a short log per application (role, date, tool used, what the AI changed, what you verified) so you can show your review if questioned.
-3. Re-run this audit if you start using AI to rank or score other people's CVs, apply on behalf of others, or put the workflow into professional use.
+  .note {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
 
-## Note
-This is general education on the EU AI Act, not legal advice.
+  @media (max-width: 36rem) {
+    .checks li { grid-template-columns: 1fr auto; }
+    .checks .evidence { grid-column: 1 / -1; }
+    dl.meta { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>CV tailoring and job description screening</h1>
+
+  <dl class="meta">
+    <dt>Workflow</dt><dd>cv-tailoring-job-screening</dd>
+    <dt>Risk tier</dt><dd>Minimal (personal, non-professional use by an individual; no decisions are made about other people)</dd>
+    <dt>Owner</dt><dd>You (personal use)</dd>
+    <dt>Last audit</dt><dd><time datetime="2026-12-02">2026-12-02</time></dd>
+  </dl>
+
+  <h2>Risk classification</h2>
+  <p>Minimal risk. You use a general-purpose AI tool to read public job descriptions and reframe your own CV around skills you actually have. The output affects only your own application, and the AI does not rank, score, or filter other people.</p>
+  <p>The Act's high-risk employment category targets AI used by employers and recruiters to select candidates, not candidates preparing their own materials, so a fundamental rights impact assessment is not expected here. The Act's scope also excludes purely personal, non-professional use by individuals. The weak spots are good practice rather than legal duties: readers are not told AI helped, and there is no record of what was changed.</p>
+
+  <h2>Five-point hygiene check</h2>
+  <ul class="checks">
+    <li>
+      <span class="name">bias</span>
+      <span class="status pass">PASS</span>
+      <span class="evidence">No people are ranked or screened; the only inputs are your own CV and public postings, and you review all output.</span>
+    </li>
+    <li>
+      <span class="name">privacy</span>
+      <span class="status pass">PASS</span>
+      <span class="evidence">Only your own data and public job descriptions go in; no third-party personal or confidential data is involved.</span>
+    </li>
+    <li>
+      <span class="name">consent</span>
+      <span class="status pass">PASS</span>
+      <span class="evidence">You are the only data subject and you chose to share your own CV with the tool.</span>
+    </li>
+    <li>
+      <span class="name">attribution</span>
+      <span class="status pass">PASS</span>
+      <span class="evidence">Every claim traces back to your real CV and you manually verify the output before sending.</span>
+    </li>
+    <li class="is-fail">
+      <span class="name">transparency</span>
+      <span class="status fail">FAIL</span>
+      <span class="evidence">Hiring managers are not told AI helped draft the CV, and some employers or application portals ask about AI use.</span>
+    </li>
+  </ul>
+
+  <h2>Remediation (do these in order)</h2>
+  <ol class="fixes">
+    <li>Before each application, check the employer's or portal's stated policy on AI-assisted applications; where it asks or prohibits, disclose or adjust, and be ready to say plainly in an interview how you used AI.</li>
+    <li>Keep a short log per application (role, date, tool used, what the AI changed, what you verified) so you can show your review if questioned.</li>
+    <li>Re-run this audit if you start using AI to rank or score other people's CVs, apply on behalf of others, or put the workflow into professional use.</li>
+  </ol>
+
+  <p class="note">This is general education on the EU AI Act, not legal advice.</p>
+</main>
+</body>
+</html>
